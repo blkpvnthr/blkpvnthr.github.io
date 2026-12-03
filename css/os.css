@@ -1160,7 +1160,18 @@ figure.os-shot {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.5rem;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
+}
+/* Keep the copyright muted — the link would otherwise use the lighter
+   footer-link colour. */
+.os-footer__legal a {
+  color: var(--os-text-3);
+  text-decoration: none;
+}
+.os-footer__legal a:hover {
+  color: var(--os-text-2);
+  text-decoration: underline;
 }
 
 /* ============================================================
