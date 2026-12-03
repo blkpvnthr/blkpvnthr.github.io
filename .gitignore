@@ -74,3 +74,8 @@ assets/integrations.png
 # Local image drafts
 assets/asmaa.dev-hero.png
 assets/repository-open-graph-template.png
+.env
+
+# Claude Code local state
+.claude/
+.playwright-mcp/
