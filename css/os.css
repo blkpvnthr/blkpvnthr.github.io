@@ -130,6 +130,25 @@ body {
   }
 }
 
+/* Home page hero nav: pin it so it scrolls with the page like every other
+   page's header. Overrides the in-hero `position: relative` in styles.css. */
+.about-hero-overlay .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(8, 8, 12, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .about-hero-overlay .navbar {
+    background: var(--os-ink);
+  }
+}
+
 .os-nav {
   max-width: var(--os-maxw);
   margin: 0 auto;
@@ -1399,6 +1418,22 @@ figure.os-shot {
 .os-arrow--muted {
   color: var(--os-text-3);
   font: 400 0.8rem/1.4 var(--os-mono);
+}
+
+/* BLKPVNTHR brandmark in the ecosystem-page hero. The source art is white on
+   solid black; `screen` blending drops the black into the dark hero so only
+   the panther + wordmark show, with no visible rectangle. */
+.os-brandmark {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.os-brandmark img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  mix-blend-mode: screen;
 }
 
 /* Portrait headshot (Experience hero): framed, editorial 4:5 crop, with a
