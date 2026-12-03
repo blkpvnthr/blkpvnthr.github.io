@@ -1452,6 +1452,44 @@ figure.os-shot {
 .os-pb-logo {
   margin: 0 0 1.75rem;
 }
+
+/* Services hero carousel of website examples — kept smaller than the text column
+   and framed like the other product shots. Fixed aspect ratio so the height does
+   not jump between slides. */
+.services-gallery {
+  width: 100%;
+  margin: 0;
+  border-radius: var(--os-r2);
+  overflow: hidden;
+  border: 1px solid var(--os-line-brand);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--os-line-brand);
+}
+.services-gallery .carousel-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+}
+/* Just slightly smaller and centered once the hero stacks on phones. */
+@media (max-width: 640px) {
+  .services-gallery {
+    max-width: 95%;
+    margin: 0 auto;
+  }
+}
+/* Give the carousel column more room so the examples read larger than the
+   text column's natural split — ~20% on tablet, ~25% on desktop. */
+@media (min-width: 901px) {
+  .os-hero__grid--media {
+    grid-template-columns: 1fr 1.41fr;
+  }
+}
+@media (min-width: 1200px) {
+  .os-hero__grid--media {
+    grid-template-columns: 1fr 1.56fr;
+  }
+}
 .os-pb-logo img {
   display: block;
   width: 100%;
