@@ -1447,6 +1447,45 @@ figure.os-shot {
   mix-blend-mode: screen;
 }
 
+/* PantherByte wordmark lockup (Services feature-page hero). White-on-transparent
+   art, so it sits directly on the dark hero. */
+.os-pb-logo {
+  margin: 0 0 1.75rem;
+}
+.os-pb-logo img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+/* Personal photo gallery (About page) — masonry via CSS columns, so mixed
+   portrait/landscape shots keep their natural proportions. */
+.os-masonry {
+  column-count: 3;
+  column-gap: 1rem;
+  margin-top: 2.25rem;
+}
+@media (max-width: 900px) {
+  .os-masonry {
+    column-count: 2;
+  }
+}
+@media (max-width: 540px) {
+  .os-masonry {
+    column-count: 1;
+  }
+}
+.os-masonry img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1rem;
+  border-radius: var(--os-r2);
+  border: 1px solid var(--os-line);
+  break-inside: avoid;
+}
+
 /* Portrait headshot (Experience hero): framed, editorial 4:5 crop, with a
    faint purple brand wash over the black-and-white photo. */
 .os-portrait {
