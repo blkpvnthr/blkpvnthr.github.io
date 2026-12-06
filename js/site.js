@@ -24,7 +24,7 @@
   // Current-page highlight
   var path = window.location.pathname;
   if (path === "/index.html") path = "/";
-  document.querySelectorAll(".os-nav__link[data-nav]").forEach(function (link) {
+  document.querySelectorAll(".os-nav__link[data-nav], .os-nav__sublink[data-nav]").forEach(function (link) {
     if (link.getAttribute("data-nav") === path) {
       link.setAttribute("aria-current", "page");
     }

@@ -26,8 +26,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link href="/css/styles.css" rel="stylesheet">
-  <link href="/css/os.css?v=23" rel="stylesheet">
-  <script src="/js/site.js?v=8" defer></script>
+  <link href="/css/os.css?v=24" rel="stylesheet">
+  <script src="/js/site.js?v=9" defer></script>
 
   <script type="application/ld+json">
   {
@@ -85,8 +85,13 @@
               <a class="nav-link os-nav__link" href="/" data-nav="/">Home</a>
             </li>
 
-            <li class="nav-item">
-              <a class="nav-link os-nav__link" href="/blkpvnthr/" data-nav="/blkpvnthr/">BLKPVNTHR</a>
+            <li class="nav-item os-nav__has-sub">
+              <a class="nav-link os-nav__link" href="/blkpvnthr/" data-nav="/blkpvnthr/" aria-haspopup="true">BLKPVNTHR</a>
+              <ul class="os-nav__sub">
+                <li><a class="os-nav__sublink" href="/blkpvnthr-os/" data-nav="/blkpvnthr-os/">BLKPVNTHR.OS</a></li>
+                <li><a class="os-nav__sublink" href="/services/" data-nav="/services/">Services</a></li>
+                <li><a class="os-nav__sublink" href="/quant-research/" data-nav="/quant-research/">Quantitative Research</a></li>
+              </ul>
             </li>
 
             <li class="nav-item">
@@ -127,6 +132,23 @@
 </section>
 
   <main id="main">
+
+    <!-- ============================================================
+         2.5 INTRO
+         ============================================================ -->
+    <section class="os-band os-band--intro" aria-labelledby="intro-h">
+      <div class="os-wrap os-wrap--narrow">
+        <p class="os-eyebrow">intro</p>
+        <h2 class="os-h2" id="intro-h">The work behind &ldquo;defined by detail.&rdquo;</h2>
+        <p class="os-lede">
+          I&rsquo;m Asmaa Abdul-Amin &mdash; a software engineer and the founder of BLKPVNTHR LLC.
+          I design and build decision-intelligence infrastructure, data systems, and AI-native
+          applications, and I care most about the parts that only show under real use: the edge
+          cases, the honest numbers, and the small details that decide whether a system actually
+          works. Here&rsquo;s a look at some of them.
+        </p>
+      </div>
+    </section>
 
     <!-- ============================================================
          3. SELECTED WORK
