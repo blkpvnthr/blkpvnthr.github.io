@@ -443,7 +443,7 @@ body {
 /* Home intro band: extra black above it, a narrower measure, and a light foot
    so it reads as a bridge into the case studies below. */
 .os-band--intro {
-  padding-top: clamp(8rem, 14vw, 13rem);
+  padding-top: clamp(11rem, 18vw, 17rem);
   padding-bottom: 2.5rem;
 }
 .os-wrap.os-wrap--narrow {
