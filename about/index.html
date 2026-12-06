@@ -252,7 +252,6 @@
         <div class="os-masonry">
           <img src="/assets/images/about/p44.jpg" loading="lazy" decoding="async" alt="Asmaa Abdul-Amin at work.">
           <img src="/assets/images/about/p43.jpg" loading="lazy" decoding="async" alt="Asmaa Abdul-Amin at her desk.">
-          <img src="/assets/images/about/p42.jpg" loading="lazy" decoding="async" alt="An illustrated portrait of Asmaa Abdul-Amin.">
           <img src="/assets/images/about/p41.jpg" loading="lazy" decoding="async" alt="Asmaa Abdul-Amin.">
           <img src="/assets/images/about/p40.jpg" loading="lazy" decoding="async" alt="A family meal in Morocco.">
           <img src="/assets/images/about/p39.jpg" loading="lazy" decoding="async" alt="Asmaa Abdul-Amin outdoors.">
@@ -368,8 +367,12 @@
     if (!tiles.length) return;
 
     // Full image pool: p26 … p66 (existing shots + the newly added ones).
+    // p42 is intentionally excluded from the rotation.
     const pool = [];
-    for (let i = 26; i <= 66; i++) pool.push(`/assets/images/about/p${i}.jpg`);
+    for (let i = 26; i <= 66; i++) {
+      if (i === 42) continue;
+      pool.push(`/assets/images/about/p${i}.jpg`);
+    }
 
     const pathOf = (u) => { try { return new URL(u, location.href).pathname; } catch (e) { return u; } };
 
