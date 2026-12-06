@@ -24,6 +24,24 @@
   <link href="/css/styles.css" rel="stylesheet">
   <link href="/css/os.css?v=23" rel="stylesheet">
   <script src="/js/site.js?v=8" defer></script>
+
+  <style>
+    /* The flagship BLKPVNTHR.OS case embeds the live knowledge graph as an
+       iframe. It fills the media slot exactly like the old video did. */
+    .os-case__media iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+      aspect-ratio: 1200 / 666;
+      background: var(--os-ink-2);
+    }
+    @media (min-width: 860px) {
+      .os-case--flagship .os-case__media iframe {
+        height: 100%;
+        aspect-ratio: auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -78,11 +96,8 @@
           <!-- 1. BLKPVNTHR.OS -->
           <article class="os-case os-case--flagship">
             <div class="os-case__media">
-              <video data-os-autoplay muted loop playsinline preload="metadata" width="1200" height="666"
-                poster="/assets/images/os/os-ai-brain-poster.jpg"
-                aria-label="A live recording of the BLKPVNTHR.OS AI Brain: a knowledge graph whose nodes are engines, missions and data sources, drifting and re-settling.">
-                <source src="/assets/os-ai-brain.mp4" type="video/mp4">
-              </video>
+              <iframe src="https://os.blkpvnthr.com/os" loading="lazy" width="1200" height="666"
+                title="The live BLKPVNTHR.OS AI Brain: an interactive knowledge graph whose nodes are engines, missions and data sources (os.blkpvnthr.com/os)."></iframe>
             </div>
             <div class="os-case__body">
               <p class="os-case__kicker">Flagship product &middot; <b>Live</b></p>
