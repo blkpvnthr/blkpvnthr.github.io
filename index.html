@@ -111,7 +111,7 @@
             </li>
 
             <li class="nav-item">
-              <a class="nav-link os-nav__link" href="/#contact">Contact</a>
+              <a class="nav-link os-nav__link" href="/contact/" data-nav="/contact/">Contact</a>
             </li>
 
           </ul>
@@ -482,104 +482,6 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         6. CONTACT
-         ============================================================ -->
-    <section class="os-band" id="contact" aria-labelledby="contact-h">
-      <div class="os-wrap">
-        <p class="os-eyebrow">contact</p>
-        <h2 class="os-h2" id="contact-h">Let's connect</h2>
-        <p class="os-lede">
-          Tell me about the system you want to build, or the one that is already giving you trouble.
-        </p>
-
-        <div class="os-grid">
-
-          <article class="os-card">
-            <h3>Contact information</h3>
-            <dl class="os-spec" style="margin-top:1.25rem">
-              <div>
-                <dt>Email</dt>
-                <dd><a href="mailto:contact@blkpvnthr.com">contact@blkpvnthr.com</a></dd>
-              </div>
-              <div>
-                <dt>Phone</dt>
-                <dd><a href="tel:+12025053854">+1 (202) 505-3854</a></dd>
-              </div>
-              <div>
-                <dt>Location</dt>
-                <dd>
-                  <a href="https://maps.app.goo.gl/WDypdou2D6hSzKhY6" target="_blank" rel="noopener noreferrer">
-                    Washington, D.C.
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>Elsewhere</dt>
-                <dd>
-                  <a href="https://github.com/blkpvnthr" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
-                  <a href="https://www.linkedin.com/in/blkpvnthr/" target="_blank"
-                    rel="noopener noreferrer">LinkedIn</a> &middot;
-                  <a href="https://x.com/blkpvnthr" target="_blank" rel="noopener noreferrer">X</a>
-                </dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="os-card">
-            <h3>Send me a message</h3>
-
-            <form class="contact-form" id="contact-form" action="https://formspree.io/f/mzzeagbj" method="POST"
-              aria-describedby="contact-notice">
-              <div class="os-card" id="contact-warning">
-                <h4>Please don't send sensitive information</h4>
-                <p>
-                  Do not include passwords, API keys, bank or brokerage credentials, account numbers, Social
-                  Security numbers, confidential employer information, or other highly sensitive data. This form is
-                  ordinary correspondence, not a secure channel.
-                </p>
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" for="contact-name">Your name</label>
-                <input class="form-control" id="contact-name" name="name" type="text" autocomplete="name"
-                  placeholder="What's your name?" required>
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" for="contact-email">Your email</label>
-                <input class="form-control" id="contact-email" name="email" type="email" autocomplete="email"
-                  placeholder="What's your email?" required>
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" for="contact-message">Your message</label>
-                <textarea class="form-control" id="contact-message" name="message" rows="5"
-                  placeholder="What would you like to say?" required></textarea>
-              </div>
-
-              <p class="os-note" id="contact-notice">
-                By submitting this form, you acknowledge the <a href="/privacy/">Privacy Policy</a> and understand
-                that submission does not create a client relationship.
-              </p>
-
-              <button class="os-btn os-btn--primary" type="submit" data-contact-submit>
-                <span>Send message</span>
-              </button>
-            </form>
-
-            <p class="os-note contact-success" id="contact-success" role="status" hidden>
-              Thanks — your message is on its way. I'll get back to you soon.
-            </p>
-            <p class="os-note contact-error" id="contact-error" role="alert" hidden>
-              Something went wrong sending that. Email me directly at
-              <a href="mailto:contact@blkpvnthr.com">contact@blkpvnthr.com</a>.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
 
   </main>
 
@@ -614,7 +516,7 @@
           <li><a href="/quant-research/">Quantitative Research</a></li>
           <li><a href="/images.html">Gallery</a></li>
           <li><a href="/services/">Services</a></li>
-          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/contact/">Contact</a></li>
           <li><a href="/assets/Asmaa_Abdul-Amin.pdf" target="_blank" rel="noopener noreferrer">Resum&eacute; (PDF)</a></li>
         </ul>
       </div>
@@ -647,75 +549,6 @@
 </footer>
 <!-- @partial:footer end -->
 
-  <script>
-    /* Formspree contact form — AJAX submit, no page navigation.
-       Every DOM lookup is guarded, so this cannot throw if an element is absent. */
-    (function () {
-      "use strict";
-
-      var form = document.getElementById("contact-form");
-      if (!form) {
-        return;
-      }
-
-      var successEl = document.getElementById("contact-success");
-      var errorEl = document.getElementById("contact-error");
-      var button = form.querySelector("[data-contact-submit]");
-      var buttonLabel = button ? button.querySelector("span") : null;
-      var defaultLabel = buttonLabel ? buttonLabel.textContent : "";
-
-      function hide(el) {
-        if (el) {
-          el.hidden = true;
-        }
-      }
-
-      function show(el) {
-        if (el) {
-          el.hidden = false;
-        }
-      }
-
-      function setLabel(text) {
-        if (buttonLabel) {
-          buttonLabel.textContent = text;
-        }
-      }
-
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        hide(successEl);
-        hide(errorEl);
-
-        if (button) {
-          button.disabled = true;
-        }
-        setLabel("Sending…");
-
-        fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
-        })
-          .then(function (response) {
-            if (!response.ok) {
-              throw new Error("Formspree responded with " + response.status);
-            }
-            form.reset();
-            show(successEl);
-            setLabel("Message sent");
-          })
-          .catch(function () {
-            show(errorEl);
-            setLabel(defaultLabel);
-            if (button) {
-              button.disabled = false;
-            }
-          });
-      });
-    })();
-  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
