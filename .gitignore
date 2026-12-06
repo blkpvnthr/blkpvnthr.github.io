@@ -79,3 +79,5 @@ assets/repository-open-graph-template.png
 # Claude Code local state
 .claude/
 .playwright-mcp/
+# Contact email backend — deploys to the OCI server, not to GitHub Pages
+contact-backend/
