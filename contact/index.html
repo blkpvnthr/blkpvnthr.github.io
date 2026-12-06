@@ -126,6 +126,12 @@
 
             <form class="contact-form" id="contact-form" action="https://formspree.io/f/mzzeagbj" method="POST"
               aria-describedby="contact-notice">
+              <!-- Formspree: give the forwarded email a clear subject, and set the
+                   sender's address as reply-to via the field named "email". -->
+              <input type="hidden" name="_subject" value="New message from the asmaa.dev contact form">
+              <!-- Honeypot: humans leave this blank; bots that fill it are dropped. -->
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"
+                style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
               <div class="os-card" id="contact-warning">
                 <h4>Please don't send sensitive information</h4>
                 <p>
