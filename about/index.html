@@ -26,6 +26,21 @@
   <link href="/css/os.css?v=23" rel="stylesheet">
   <script src="/js/site.js?v=8" defer></script>
 
+  <style>
+    /* About gallery: keep the masonry look, but let each tile cross-fade to a
+       new random photo on a staggered timer (see the inline script at page end).
+       Each tile's aspect ratio is locked in JS to its first photo, so swapping
+       to a differently shaped image never reflows the masonry columns. */
+    #gallery .os-masonry img {
+      object-fit: cover;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #gallery .os-masonry img { transition: none; }
+    }
+  </style>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -340,6 +355,75 @@
   </div>
 </footer>
 <!-- @partial:footer end -->
+
+  <script>
+  /* About gallery auto-rotation: each masonry tile cross-fades to a random photo
+     from the full pool (p26–p66) on its own staggered ~3s timer. Each tile's
+     aspect ratio is locked to its first photo so the masonry never reflows.
+     Honors prefers-reduced-motion and pauses while the tab is hidden. */
+  (() => {
+    const grid = document.querySelector('#gallery .os-masonry');
+    if (!grid) return;
+    const tiles = Array.from(grid.querySelectorAll('img'));
+    if (!tiles.length) return;
+
+    // Full image pool: p26 … p66 (existing shots + the newly added ones).
+    const pool = [];
+    for (let i = 26; i <= 66; i++) pool.push(`/assets/images/about/p${i}.jpg`);
+
+    const pathOf = (u) => { try { return new URL(u, location.href).pathname; } catch (e) { return u; } };
+
+    // Lock each tile to its current photo's aspect ratio so later swaps (which
+    // use object-fit: cover) keep the tile's height and never reflow columns.
+    const lock = (img) => {
+      if (img.naturalWidth && img.naturalHeight) {
+        img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      }
+    };
+    tiles.forEach((img) => {
+      if (img.complete) lock(img);
+      else img.addEventListener('load', () => lock(img), { once: true });
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Track what's currently on screen to avoid showing the same photo twice.
+    const onScreen = new Set(tiles.map((img) => pathOf(img.src)));
+
+    const pickNext = () => {
+      let next, guard = 0;
+      do { next = pool[(Math.random() * pool.length) | 0]; }
+      while (onScreen.has(next) && ++guard < 50);
+      return next;
+    };
+
+    const rotate = (img) => {
+      const prev = pathOf(img.src);
+      const next = pickNext();
+      if (next === prev) return;
+      const pre = new Image();
+      pre.onload = () => {
+        onScreen.delete(prev);
+        onScreen.add(next);
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = next;
+          img.style.opacity = '1';
+        }, 600); // match the CSS fade duration
+      };
+      pre.src = next;
+    };
+
+    // Stagger each tile on its own ~6.5s (5.7–7.3s) loop with a spread-out start.
+    tiles.forEach((img, i) => {
+      const loop = () => {
+        if (!document.hidden) rotate(img);
+        setTimeout(loop, 5700 + Math.random() * 1600);
+      };
+      setTimeout(loop, 800 + i * 520 + Math.random() * 800);
+    });
+  })();
+  </script>
 
 </body>
 
