@@ -161,8 +161,8 @@ body {
 
 /* ---------- "Next page" band at the foot of each page ---------- */
 .os-next {
-  background: var(--os-ink);
-  border-top: 1px solid var(--os-line);
+  background: var(--os-brand);
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
 }
 .os-next a {
   display: block;
@@ -176,28 +176,28 @@ body {
   font: 500 0.72rem/1 var(--os-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--os-text-3);
+  color: rgba(255, 255, 255, 0.72);
 }
-/* The page name renders as a solid purple button so it clearly reads as a
-   forward-navigation control. */
+/* The band is brand-purple; the page name renders as a solid black button so it
+   clearly reads as a forward-navigation control against it. */
 .os-next__title {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   margin: 0;
   padding: 0.95rem 1.75rem;
-  background: var(--os-brand);
+  background: var(--os-ink);
   color: #fff;
   border-radius: var(--os-r1);
   font: 600 clamp(1.15rem, 1.8vw, 1.45rem) / 1 var(--os-sans);
   letter-spacing: -0.01em;
-  box-shadow: 0 12px 34px -14px var(--os-glow);
-  transition: filter 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.6);
+  transition: background 0.18s ease, box-shadow 0.18s ease;
 }
 .os-next a:hover .os-next__title,
 .os-next a:focus-visible .os-next__title {
-  filter: brightness(1.12);
-  box-shadow: 0 16px 44px -14px var(--os-glow);
+  background: var(--os-ink-2);
+  box-shadow: 0 16px 44px -14px rgba(0, 0, 0, 0.7);
 }
 .os-next__arrow {
   color: #fff;
